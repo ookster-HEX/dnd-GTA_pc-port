@@ -22,6 +22,16 @@ struct health
     int save_fail[3];
 };
 
+enum class stattype : uint8_t
+{
+    STR,
+    CON,
+    CHA,
+    WIS,
+    DEX,
+    INT
+};
+
 enum class dnd_classes : uint8_t
 {
     Artificer,
@@ -84,4 +94,42 @@ class Character {
             this->background = background;
             this->alignment = alignment;
         }
+        string get_name() { return name; }
+        statsblock get_stats() { return stats; }
+        health get_health() { return hp; }
+        vector<class_level> get_class_levels() { return classes; }
+        string get_race() { return race; }
+        string get_background() { return background; }
+        string get_alignment() { return alignment; }
+        void set_name(string name) { this->name = name; }
+        void set_stat(stattype stat, int value) {
+            switch (stat) {
+                case stattype::STR:
+                    stats.str = value;
+                    break;
+                case stattype::CON:
+                    stats.con = value;
+                    break;
+                case stattype::CHA:
+                    stats.cha = value;
+                    break;
+                case stattype::WIS:
+                    stats.wis = value;
+                    break;
+                case stattype::DEX:
+                    stats.dex = value;
+                    break;
+                case stattype::INT:
+                    stats.inte = value;
+                    break;
+            }
+        }
+        void set_max_health(int max_health) { this->hp.max = max_health; }
+        void set_current_health(int current_health) { this->hp.current = current_health; }
+        void set_temp_health(int temp_health) { this->hp.temp = temp_health; }
+        void add_class_level(class_level level) { this->classes.push_back(level); }
+        void set_race(string race) { this->race = race; }
+        void set_background(string background) { this->background = background; }
+        void set_alignment(string alignment) { this->alignment = alignment; }
+
 };
