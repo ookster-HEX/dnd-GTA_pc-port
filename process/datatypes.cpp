@@ -1,3 +1,4 @@
+#include "datatypes.hpp"
 #include <string>
 #include <vector>
 
@@ -181,4 +182,30 @@ struct extra_index_entry
     string type;
     string name;
     string path;
+};
+
+class item
+{
+    private:
+        string name;
+        string description;
+        int value;
+        string weight;
+    public:
+        item(
+            string name,
+            string description,
+            int value,
+            string weight
+        )
+        {
+            this->name = name;
+            this->description = description;
+            this->value = value;
+            this->weight = weight;
+        }
+        string get_name() { return name; }
+        string get_description() { return description; }
+        int get_value() { return value; }
+        string get_weight() { return weight; }
 };

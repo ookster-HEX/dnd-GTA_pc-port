@@ -1,5 +1,7 @@
+
+#include "datastore.hpp"
 #include <string>
-#include <datatypes.cpp>
+#include "datatypes.hpp"
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -117,7 +119,7 @@ class CharStore
         CharStore(string file_path)
             : file_path(file_path),
               character("", 0, 0, 0, 0, 0, 0,
-                        {0, 0, 0, {0, 0, 0}, {0, 0, 0}},
+                        {0, 0, 0},
                         {}, "", "", "")
         {
             try

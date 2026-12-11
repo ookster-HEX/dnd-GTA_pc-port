@@ -1,5 +1,5 @@
-#include <datastore.cpp>
-#include <datatypes.cpp>
+#include "datastore.hpp"
+#include "datatypes.hpp"
 #include <string>
 
 class Player
