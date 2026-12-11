@@ -23,8 +23,7 @@ struct health
     int save_fail[3];
 };
 
-enum stattype : uint8_t
-{
+enum class stattype{
     STR,
     CON,
     CHA,
@@ -33,8 +32,7 @@ enum stattype : uint8_t
     INT
 };
 
-enum dnd_classes : uint8_t
-{
+enum class dnd_classes{
     Artificer,
     Barbarian,
     Bard,
