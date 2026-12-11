@@ -74,52 +74,59 @@ void Character::set_background(string background) { this->background = backgroun
 void Character::set_alignment(string alignment) { this->alignment = alignment; }
 
 
-
 Spell::Spell(
     string name,
     string description,
-    int level,
-    string school,
-    string casting_time,
-    string range,
-    string components,
-    string duration
+    string path,
+    data d
 )
 {
     this->name = name;
     this->description = description;
-    this->level = level;
-    this->school = school;
-    this->casting_time = casting_time;
-    this->range = range;
-    this->components = components;
-    this->duration = duration;
+    this->path = path;
+    this->d.level = d.level;
+    this->d.school = d.school;
+    this->d.casting_time = d.casting_time;
+    this->d.range = d.range;
+    this->d.components = d.components;
+    this->d.duration = d.duration;
 }
 string Spell::get_name() { return name; }
 string Spell::get_description() { return description; }
-int Spell::get_level() { return level; }
-string Spell::get_school() { return school; }
-string Spell::get_casting_time() { return casting_time; }
-string Spell::get_range() { return range; }
-string Spell::get_components() { return components; }
-string Spell::get_duration() { return duration; }
+int Spell::get_level() { return d.level; }
+string Spell::get_path() { return path; }
+string Spell::get_school() { return d.school; }
+string Spell::get_casting_time() { return d.casting_time; }
+string Spell::get_range() { return d.range; }
+string Spell::get_components() { return d.components; }
+string Spell::get_duration() { return d.duration; }
 
 
-/*
-        Item::Item(
-            string name,
-            string description,
-            int value,
-            string weight
-        )
-        {
-            this->name = name;
-            this->description = description;
-            this->value = value;
-            this->weight = weight;
-        }
-        string Item::get_name() { return name; }
-        string Item::get_description() { return description; }
-        int Item::get_value() { return value; }
-        string Item::get_weight() { return weight; }
-*/
+Item::Item(
+    string name,
+    string description,
+    string type,
+    string rarity,
+    bool attunement,
+    int weight,
+    int value,
+    int quantity
+)
+{
+    this->name = name;
+    this->description = description;
+    this->type = type;
+    this->d.rarity = rarity;
+    this->d.attunement = attunement;
+    this->d.weight = weight;
+    this->d.value = value;
+    this->d.quantity = quantity;
+}
+string Item::get_name() { return name; }
+string Item::get_description() { return description; }
+string Item::get_type() { return type; }
+string Item::get_rarity() { return d.rarity; }
+bool Item::requires_attunement() { return d.attunement; }
+int Item::get_weight() { return d.weight; }
+int Item::get_value() { return d.value; }
+int Item::get_quantity() { return d.quantity; }

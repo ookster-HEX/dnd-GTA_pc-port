@@ -102,31 +102,36 @@ class Character {
         void set_alignment(string alignment);
 };
 
+
+
 class Spell
 {
+    public:
+        struct data{
+            int level;
+            string school;
+            string casting_time;
+            string range;
+            string components;
+            string duration;
+        };
     private:
         string name;
         string description;
-        int level;
-        string school;
-        string casting_time;
-        string range;
-        string components;
-        string duration;
+        string type = "spell";
+        string path;
+        data d;
 
     public:
         Spell(
             string name,
             string description,
-            int level,
-            string school,
-            string casting_time,
-            string range,
-            string components,
-            string duration
+            string path,
+            data d
         );
         string get_name();
         string get_description();
+        string get_path();
         int get_level();
         string get_school();
         string get_casting_time();
@@ -134,15 +139,22 @@ class Spell
         string get_components();
         string get_duration();
 };
-/*
+
 class Item
 {
+    public:
+        struct data{
+            string rarity;
+            bool attunement;
+            int weight;
+            int value;
+            int quantity;
+        };
     private:
         string name;
         string description;
         string type;
-        string rarity;
-        bool attunement;
+        data d;
 
     public:
         Item(
@@ -150,12 +162,17 @@ class Item
             string description,
             string type,
             string rarity,
-            bool attunement
+            bool attunement,
+            int weight,
+            int value,
+            int quantity
         );
         string get_name();
         string get_description();
         string get_type();
         string get_rarity();
         bool requires_attunement();
+        int get_weight();
+        int get_value();
+        int get_quantity();
 };
-*/
