@@ -5,6 +5,7 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include <tuple>
 
 using namespace std;
 
@@ -214,6 +215,18 @@ vector<extra_index_entry> CharExtraStore::index_extras(string type)
         }
     }
     return result;
+}
+
+tuple<string, string, vector<string>> CharExtraStore::get_extra(extra_index_entry entry)
+{
+    ifstream file(entry.path);
+    string line;
+    vector<string> content;
+    while (getline(file, line))
+    {
+        content.push_back(line);
+    }
+    return make_tuple(entry.name, entry.type, content);
 }
 
 CharExtraStore::CharExtraStore(string file_path)

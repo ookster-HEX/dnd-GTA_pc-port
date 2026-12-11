@@ -74,35 +74,37 @@ void Character::set_background(string background) { this->background = backgroun
 void Character::set_alignment(string alignment) { this->alignment = alignment; }
 
 
+string extra::get_name() { return name; }
+string extra::get_type() { return type; }
+string extra::get_description() { return description; }
+string extra::get_path() { return path; }
 
 Spell::Spell(
     string name,
     string description,
-    int level,
-    string school,
-    string casting_time,
-    string range,
-    string components,
-    string duration
+    string path,
+    data d
 )
 {
     this->name = name;
     this->description = description;
-    this->level = level;
-    this->school = school;
-    this->casting_time = casting_time;
-    this->range = range;
-    this->components = components;
-    this->duration = duration;
+    this->path = path;
+    this->d.level = d.level;
+    this->d.school = d.school;
+    this->d.casting_time = d.casting_time;
+    this->d.range = d.range;
+    this->d.components = d.components;
+    this->d.duration = d.duration;
 }
 string Spell::get_name() { return name; }
 string Spell::get_description() { return description; }
-int Spell::get_level() { return level; }
-string Spell::get_school() { return school; }
-string Spell::get_casting_time() { return casting_time; }
-string Spell::get_range() { return range; }
-string Spell::get_components() { return components; }
-string Spell::get_duration() { return duration; }
+int Spell::get_level() { return d.level; }
+string Spell::get_path() { return path; }
+string Spell::get_school() { return d.school; }
+string Spell::get_casting_time() { return d.casting_time; }
+string Spell::get_range() { return d.range; }
+string Spell::get_components() { return d.components; }
+string Spell::get_duration() { return d.duration; }
 
 
 /*

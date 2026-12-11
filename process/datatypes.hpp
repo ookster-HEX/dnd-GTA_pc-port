@@ -102,31 +102,49 @@ class Character {
         void set_alignment(string alignment);
 };
 
-class Spell
+class extra
+{
+    private:
+        string name;
+        string type;
+        string description;
+        string path;
+        struct data;
+
+    public:
+        string get_name();
+        string get_type();
+        string get_description();
+        string get_path();
+};
+
+class Spell : extra
 {
     private:
         string name;
         string description;
-        int level;
-        string school;
-        string casting_time;
-        string range;
-        string components;
-        string duration;
+        string type = "spell";
+        string path;
+        struct data{
+            int level;
+            string school;
+            string casting_time;
+            string range;
+            string components;
+            string duration;
+        };
+        data d;
 
     public:
         Spell(
             string name,
             string description,
-            int level,
-            string school,
-            string casting_time,
-            string range,
-            string components,
-            string duration
+            string path,
+            data d
         );
         string get_name();
         string get_description();
+        string get_path();
         int get_level();
         string get_school();
         string get_casting_time();

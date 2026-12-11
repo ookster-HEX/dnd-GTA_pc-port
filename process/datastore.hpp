@@ -2,6 +2,8 @@
 
 #include <string>
 #include <vector>
+#include <tuple>
+
 #include "datatypes.hpp"
 
 class CharStore
@@ -23,6 +25,7 @@ class CharExtraStore
         std::string file_base;
         std::string extra_index;
         std::vector<extra_index_entry> index_extras(std::string type);
+        std::tuple<std::string, std::string, std::vector<std::string>> get_extra(extra_index_entry entry);
     public:
         CharExtraStore(std::string file_path);
         std::vector<extra_index_entry> get_spells();
