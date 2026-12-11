@@ -129,4 +129,110 @@ class CharStore
                 throw runtime_error("Error loading character data: " + string(e.what()));
             }
         }
+    void update_field(string field, string value)
+    {
+        if (field == "name")
+        {
+            character.set_name(value);
+        }
+        else if (field == "stat/STR")
+        {
+            character.set_stat(stattype::STR, stoi(value));
+        }
+        else if (field == "stat/DEX")
+        {
+            character.set_stat(stattype::DEX, stoi(value));
+        }
+        else if (field == "stat/CON")
+        {
+            character.set_stat(stattype::CON, stoi(value));
+        }
+        else if (field == "stat/INT")
+        {
+            character.set_stat(stattype::INT, stoi(value));
+        }
+        else if (field == "stat/WIS")
+        {
+            character.set_stat(stattype::WIS, stoi(value));
+        }
+        else if (field == "stat/CHA")
+        {
+            character.set_stat(stattype::CHA, stoi(value));
+        }
+        else if (field == "health/max")
+        {
+            character.set_max_health(stoi(value));
+        }
+        else if (field == "health/current")
+        {
+            character.set_current_health(stoi(value));
+        }
+        else if (field == "health/temp")
+        {
+            character.set_temp_health(stoi(value));
+        }
+        else if (field == "race")
+        {
+            character.set_race(value);
+        }
+        else if (field == "background")
+        {
+            character.set_background(value);
+        }
+        else if (field == "alignment")
+        {
+            character.set_alignment(value);
+        }
+        save();
+    }
+    Character get_character()
+    {
+        return character;
+    }
+};
+
+class CharExtraStore
+{
+    private:
+        string file_base;
+        string extra_index = "";
+        vector<extra_index_entry> index_extras(string type)
+        {
+            vector<extra_index_entry> result;
+            ifstream file(extra_index);
+            string line;
+            while (getline(file, line))
+            {
+                size_t type_end = line.find(":");
+                size_t name_start = type_end + 1;
+                size_t name_end = line.find("|", name_start);
+                size_t path_start = name_end + 1;
+                string entry_type = line.substr(0, type_end);
+                string entry_name = line.substr(name_start, name_end - name_start);
+                string entry_path = line.substr(path_start);
+                if (entry_type == type)
+                {
+                    extra_index_entry entry;
+                    entry.type = entry_type;
+                    entry.name = entry_name;
+                    entry.path = entry_path;   
+                    result.push_back(entry);
+                }
+            }
+            return result;
+        }
+    public:
+        CharExtraStore(string file_path)
+            : file_base(file_path)
+        {
+            extra_index = this->file_base + "/index.dnd";
+        }
+        vector<extra_index_entry> get_spells()
+        {
+            return index_extras("spell");
+        }
+        vector<extra_index_entry> get_items()
+        {
+            return index_extras("item");
+        }
 };

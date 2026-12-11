@@ -133,3 +133,52 @@ class Character {
         void set_alignment(string alignment) { this->alignment = alignment; }
 
 };
+
+class spell
+{
+    private:
+        string name;
+        string description;
+        int level;
+        string school;
+        string casting_time;
+        string range;
+        string components;
+        string duration;
+    public:
+        spell(
+            string name,
+            string description,
+            int level,
+            string school,
+            string casting_time,
+            string range,
+            string components,
+            string duration
+        )
+        {
+            this->name = name;
+            this->description = description;
+            this->level = level;
+            this->school = school;
+            this->casting_time = casting_time;
+            this->range = range;
+            this->components = components;
+            this->duration = duration;
+        }
+        string get_name() { return name; }
+        string get_description() { return description; }
+        int get_level() { return level; }
+        string get_school() { return school; }
+        string get_casting_time() { return casting_time; }
+        string get_range() { return range; }
+        string get_components() { return components; }
+        string get_duration() { return duration; }
+    };
+
+struct extra_index_entry
+{
+    string type;
+    string name;
+    string path;
+};
