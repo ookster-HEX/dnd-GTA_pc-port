@@ -2,6 +2,7 @@
 #include "process/process.hpp"
 #include <string>
 #include <iostream>
+#include <memory>
 
 using namespace std;
 SysData sysdata = SysData();
