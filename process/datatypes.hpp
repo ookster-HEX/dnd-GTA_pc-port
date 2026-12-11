@@ -102,7 +102,7 @@ class Character {
         void set_alignment(string alignment);
 };
 
-class spell
+class Spell
 {
     private:
         string name;
@@ -115,7 +115,7 @@ class spell
         string duration;
 
     public:
-        spell(
+        Spell(
             string name,
             string description,
             int level,
@@ -134,8 +134,8 @@ class spell
         string get_components();
         string get_duration();
 };
-
-class item
+/*
+class Item
 {
     private:
         string name;
@@ -145,7 +145,7 @@ class item
         bool attunement;
 
     public:
-        item(
+        Item(
             string name,
             string description,
             string type,
@@ -158,3 +158,4 @@ class item
         string get_rarity();
         bool requires_attunement();
 };
+*/
