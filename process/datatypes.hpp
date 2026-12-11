@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 struct statsblock
 {
     int str;
@@ -19,7 +21,7 @@ struct health
     int temp;
 };
 
-enum class stattype : uint8_t
+enum stattype : uint8_t
 {
     STR,
     CON,
@@ -29,7 +31,7 @@ enum class stattype : uint8_t
     INT
 };
 
-enum class dnd_classes : uint8_t
+enum dnd_classes : uint8_t
 {
     Artificer,
     Barbarian,
