@@ -139,15 +139,22 @@ class Spell
         string get_components();
         string get_duration();
 };
-/*
+
 class Item
 {
+    public:
+        struct data{
+            string rarity;
+            bool attunement;
+            int weight;
+            int value;
+            int quantity;
+        };
     private:
         string name;
         string description;
         string type;
-        string rarity;
-        bool attunement;
+        data d;
 
     public:
         Item(
@@ -155,12 +162,17 @@ class Item
             string description,
             string type,
             string rarity,
-            bool attunement
+            bool attunement,
+            int weight,
+            int value,
+            int quantity
         );
         string get_name();
         string get_description();
         string get_type();
         string get_rarity();
         bool requires_attunement();
+        int get_weight();
+        int get_value();
+        int get_quantity();
 };
-*/

@@ -102,21 +102,31 @@ string Spell::get_components() { return d.components; }
 string Spell::get_duration() { return d.duration; }
 
 
-/*
-        Item::Item(
-            string name,
-            string description,
-            int value,
-            string weight
-        )
-        {
-            this->name = name;
-            this->description = description;
-            this->value = value;
-            this->weight = weight;
-        }
-        string Item::get_name() { return name; }
-        string Item::get_description() { return description; }
-        int Item::get_value() { return value; }
-        string Item::get_weight() { return weight; }
-*/
+Item::Item(
+    string name,
+    string description,
+    string type,
+    string rarity,
+    bool attunement,
+    int weight,
+    int value,
+    int quantity
+)
+{
+    this->name = name;
+    this->description = description;
+    this->type = type;
+    this->d.rarity = rarity;
+    this->d.attunement = attunement;
+    this->d.weight = weight;
+    this->d.value = value;
+    this->d.quantity = quantity;
+}
+string Item::get_name() { return name; }
+string Item::get_description() { return description; }
+string Item::get_type() { return type; }
+string Item::get_rarity() { return d.rarity; }
+bool Item::requires_attunement() { return d.attunement; }
+int Item::get_weight() { return d.weight; }
+int Item::get_value() { return d.value; }
+int Item::get_quantity() { return d.quantity; }
