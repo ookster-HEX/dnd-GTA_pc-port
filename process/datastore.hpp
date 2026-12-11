@@ -30,4 +30,5 @@ class CharExtraStore
         CharExtraStore(std::string file_path);
         std::vector<extra_index_entry> get_spells();
         std::vector<extra_index_entry> get_items();
+        Spell get_spell(extra_index_entry entry);
 };

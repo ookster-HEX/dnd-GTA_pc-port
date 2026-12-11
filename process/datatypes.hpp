@@ -102,29 +102,11 @@ class Character {
         void set_alignment(string alignment);
 };
 
-class extra
-{
-    private:
-        string name;
-        string type;
-        string description;
-        string path;
-        struct data;
 
+
+class Spell
+{
     public:
-        string get_name();
-        string get_type();
-        string get_description();
-        string get_path();
-};
-
-class Spell : extra
-{
-    private:
-        string name;
-        string description;
-        string type = "spell";
-        string path;
         struct data{
             int level;
             string school;
@@ -133,6 +115,11 @@ class Spell : extra
             string components;
             string duration;
         };
+    private:
+        string name;
+        string description;
+        string type = "spell";
+        string path;
         data d;
 
     public:

@@ -242,3 +242,44 @@ vector<extra_index_entry> CharExtraStore::get_items()
 {
     return index_extras("item");
 }
+Spell CharExtraStore::get_spell(extra_index_entry entry)
+{
+    auto [name, type, content] = get_extra(entry);
+    Spell::data d;
+    string description;
+    for (const string line : content)
+    {
+        size_t key_end = line.find(":");
+        string key = line.substr(0, key_end);
+        string value = line.substr(key_end + 1);
+        if (key == "description")
+        {
+            description = value;
+        }
+        else if (key == "level")
+        {
+            d.level = stoi(value);
+        }
+        else if (key == "school")
+        {
+            d.school = value;
+        }
+        else if (key == "casting_time")
+        {
+            d.casting_time = value;
+        }
+        else if (key == "range")
+        {
+            d.range = value;
+        }
+        else if (key == "components")
+        {
+            d.components = value;
+        }
+        else if (key == "duration")
+        {
+            d.duration = value;
+        }
+    }
+    return Spell(name, description, entry.path, d);
+}

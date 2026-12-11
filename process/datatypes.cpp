@@ -74,11 +74,6 @@ void Character::set_background(string background) { this->background = backgroun
 void Character::set_alignment(string alignment) { this->alignment = alignment; }
 
 
-string extra::get_name() { return name; }
-string extra::get_type() { return type; }
-string extra::get_description() { return description; }
-string extra::get_path() { return path; }
-
 Spell::Spell(
     string name,
     string description,
