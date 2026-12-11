@@ -93,6 +93,9 @@ class Character {
         string get_alignment();
         void set_name(string name);
         void set_stat(stattype stat, int value);
+        void set_stats(statsblock stats);
+        void set_health(health hp);
+        void set_class_levels(vector<class_level> classes);
         void set_max_health(int max_health);
         void set_current_health(int current_health);
         void set_temp_health(int temp_health);
