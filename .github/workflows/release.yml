@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            suffix: linux-x64
+            ext: ""
+          - os: macos-latest
+            suffix: macos-arm64
+            ext: ""
+          - os: windows-latest
+            suffix: windows-x64
+            ext: ".exe"
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build --build-config Release --output-on-failure --no-tests=ignore
+
+      - name: Install
+        run: cmake --install build --config Release --prefix stage
+
+      - name: Package
+        shell: bash
+        run: |
+          exe="stage/bin/dnd_gta_cli${{ matrix.ext }}"
+          test -f "$exe"
+          pkg="dnd_gta_cli-${{ matrix.suffix }}"
+          mkdir -p "dist/${pkg}"
+          cp "$exe" "dist/${pkg}/"
+          cp LICENCE.md COMMERCIAL.md "dist/${pkg}/"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a "${pkg}.zip" "./dist/${pkg}/*"
+          else
+            tar -czf "${pkg}.tar.gz" -C "dist/${pkg}" .
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.suffix }}
+          path: |
+            *.tar.gz
+            *.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: artifacts
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: artifacts/*
