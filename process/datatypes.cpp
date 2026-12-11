@@ -4,55 +4,6 @@
 
 using namespace std;   
 
-struct statsblock
-{
-    int str;
-    int con;
-    int cha;
-    int wis;
-    int dex;
-    int inte;
-};
-
-struct health
-{
-    int max;
-    int current;
-    int temp;
-    int save_pass[3];
-    int save_fail[3];
-};
-
-enum class stattype{
-    STR,
-    CON,
-    CHA,
-    WIS,
-    DEX,
-    INT
-};
-
-enum class dnd_classes{
-    Artificer,
-    Barbarian,
-    Bard,
-    Cleric,
-    Druid,
-    Fighter,
-    Monk,
-    Paladin,
-    Ranger,
-    Rogue,
-    Sorcerer,
-    Warlock,
-    Wizard
-};
-
-struct class_level
-{
-    dnd_classes char_class;
-    int level;
-};
 
 
 class Character {
@@ -175,12 +126,6 @@ class spell
         string get_duration() { return duration; }
     };
 
-struct extra_index_entry
-{
-    string type;
-    string name;
-    string path;
-};
 
 class item
 {
