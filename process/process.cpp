@@ -9,9 +9,10 @@ using namespace std;
 
 Player::Player(string playerpath)
     : playerpath(playerpath),
-        character_store(playerpath + "/character.dnd")
+      character_store(playerpath + "/character.dnd")
 {
 }
+
 Character Player::get_character()
 {
     return character_store.get_character();

@@ -42,7 +42,7 @@ vector<class_level> Character::get_class_levels() { return classes; }
 string Character::get_race() { return race; }
 string Character::get_background() { return background; }
 string Character::get_alignment() { return alignment; }
-void Character::set_name(string name) { this->name = name; }
+void Character::set_name(string character_name) { this->name = character_name; }
 void Character::set_stat(stattype stat, int value) {
     switch (stat) {
         case stattype::STR:
@@ -69,9 +69,12 @@ void Character::set_max_health(int max_health) { this->hp.max = max_health; }
 void Character::set_current_health(int current_health) { this->hp.current = current_health; }
 void Character::set_temp_health(int temp_health) { this->hp.temp = temp_health; }
 void Character::add_class_level(class_level level) { this->classes.push_back(level); }
-void Character::set_race(string race) { this->race = race; }
-void Character::set_background(string background) { this->background = background; }
-void Character::set_alignment(string alignment) { this->alignment = alignment; }
+void Character::set_race(string character_race) { this->race = character_race; }
+void Character::set_background(string character_background) { this->background = character_background; }
+void Character::set_alignment(string character_alignment) { this->alignment = character_alignment; }
+void Character::set_stats(statsblock stats) { this->stats = stats; }
+void Character::set_health(health hp) { this->hp = hp; }
+void Character::set_class_levels(vector<class_level> classes) { this->classes = classes; }
 
 
 Spell::Spell(

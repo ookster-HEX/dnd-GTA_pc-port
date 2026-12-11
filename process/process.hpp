@@ -11,9 +11,7 @@ class Player
         CharStore character_store;
 
     public:
-        Player(string playerpath)
-            : playerpath(playerpath),
-              character_store(playerpath + "/character.dnd"){}
+        Player(string playerpath);
         Character get_character();
 };
 

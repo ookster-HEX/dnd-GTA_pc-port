@@ -5,8 +5,7 @@
 
 using namespace std;
 SysData sysdata = SysData();
-Player player;
-Character character;
+std::unique_ptr<Player> player;
 
 void setup_player()
 {
@@ -24,8 +23,7 @@ void setup_player()
     {
         playerpath = input;
     }
-    player = Player(playerpath);
-    character = player.get_character();
+    player = std::make_unique<Player>(playerpath);
 }
 void create_character()
 {
@@ -114,7 +112,13 @@ void create_character()
     hp.max = max_health;
     hp.current = max_health;
     hp.temp = 0;
-    character = Character(name, str, dex, con, inte, wis, cha, hp, classes, race, background, alignment);
+    player->get_character().set_name(name);
+    player->get_character().set_race(race);
+    player->get_character().set_background(background);
+    player->get_character().set_alignment(alignment);
+    player->get_character().set_stats(statsblock{str, dex, con, inte, wis, cha});
+    player->get_character().set_health(hp);
+    player->get_character().set_class_levels(classes);
 }
 
 
