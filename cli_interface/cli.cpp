@@ -28,29 +28,29 @@ void setup_player()
 }
 void create_character()
 {
-    cout << "Creating a new character...\n";
-    cout << "Enter character name: ";
+    cout << "Character Creation\n";
+    cout << "\tEnter character name: ";
     string name;
     getline(cin, name);
-    cout << "Enter character race: ";
+    cout << "\tEnter character race: ";
     string race;
     getline(cin, race);
-    cout << "Enter character background: ";
+    cout << "\tEnter character background: ";
     string background;
     getline(cin, background);
-    cout << "Enter character alignment: ";
+    cout << "\tEnter character alignment: ";
     string alignment;
     getline(cin, alignment);
-    cout << "Enter character classes, pressing [enter] after each class. Press [enter] on an empty line to finish.\n";
+    cout << "\tEnter character classes, pressing [enter] after each class. Press [enter] on an empty line to finish.\n";
     vector<string> class_inputs;
     while (true)
     {
-        cout << ">";
+        cout << "\t>";
         string class_input;
         getline(cin, class_input);
         if (class_input.empty())
         {
-            cout << "\rdone";
+            cout << "\bdone";
             break;
         }
         class_inputs.push_back(class_input);
@@ -59,26 +59,26 @@ void create_character()
     for (const string class_input : class_inputs)
     {
         string level;
-        cout << "Enter level for class \"" << class_input << "\": ";
+        cout << "\tEnter level for class \"" << class_input << "\": ";
         getline(cin, level);
         class_level cl;
         cl.char_class = static_cast<dnd_classes>(stoi(class_input));
         cl.level = stoi(level);
         classes.push_back(cl);
     }
-    cout << "Enter character stats (STR, DEX, CON, INT, WIS, CHA), pressing [enter] after each stat.\n";
+    cout << "\tEnter character stats (STR, DEX, CON, INT, WIS, CHA), pressing [enter] after each stat.\n";
     int str, dex, con, inte, wis, cha;
-    cout << "STR: ";
+    cout << "\tSTR: ";
     cin >> str;
-    cout << "DEX: ";
+    cout << "\tDEX: ";
     cin >> dex;
-    cout << "CON: ";
+    cout << "\tCON: ";
     cin >> con;
-    cout << "INT: ";
+    cout << "\tINT: ";
     cin >> inte;
-    cout << "WIS: ";
+    cout << "\tWIS: ";
     cin >> wis;
-    cout << "CHA: ";
+    cout << "\tCHA: ";
     cin >> cha;
     int max_health;
     if (classes[1].char_class == dnd_classes::Barbarian)
@@ -122,12 +122,33 @@ void create_character()
     player->get_character().set_class_levels(classes);
 }
 
+void setup(SysData sysdata)
+{
+    cout << "DnD-GTA Setup\n";
+    cout << "\tEnter Player Data Path (default: " << sysdata.get_player_data_path() << "): ";
+    cout << "\t>";
+    string playerpath;
+    getline(cin, playerpath);
+    if (playerpath.empty())
+    {
+        playerpath = sysdata.get_player_data_path();
+    }
+    cout << "\tEnter Player Name: ";
+    cout << "\t>";
+    string playername;
+    getline(cin, playername);
+    sysdata.set_last_used_path(playerpath);
+    sysdata.set_last_used_name(playername);
+}
+
 
 int main()
 {
-    if (sysdata.last_used_path().empty())
+    if (sysdata.first_run())
     {
+        setup(sysdata);
         cout << "No player found. Starting Character Creation.\n";
+        create_character();
     }
     else
     {
